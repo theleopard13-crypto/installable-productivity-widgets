@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+// The key and its password are not in the repository. Without them the release build is signed with the debug key.
+def ks = rootProject.file('signing/dot-widgets.jks'), secret = rootProject.file('signing/signing.properties')
+def own = ks.exists() && secret.exists(), key = new Properties()
+if (own) secret.withInputStream { key.load(it) }
+android {
+    namespace 'app.dotwidgets'
+    compileSdk 35
+    defaultConfig { applicationId 'app.dotwidgets'; minSdk 26; targetSdk 34; versionCode 6; versionName '6.0' }
+    signingConfigs {
+        release {
+            if (own) {
+                storeFile ks; storePassword key.storePassword; keyAlias key.keyAlias; keyPassword key.keyPassword
+            }
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig own ? signingConfigs.release : signingConfigs.debug } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    testOptions { unitTests { includeAndroidResources = true
+        all { systemProperty 'out', rootProject.file('build/shots').path; systemProperty 'robolectric.dependency.repo.url', 'https://maven-central.storage-download.googleapis.com/maven2/'; systemProperty 'robolectric.graphicsMode', 'NATIVE'; maxHeapSize = '3g'; maxParallelForks = 2 } } }
+}
+dependencies { testImplementation 'junit:junit:4.13.2'; testImplementation 'org.robolectric:robolectric:4.15.1' }

@@ -1,0 +1,19 @@
+# build output
+build/
+.gradle/
+*.apk
+*.aab
+*.zip
+
+# this computer only
+local.properties
+.idea/
+*.iml
+.env
+.env.*
+
+# the app's signing key and its password: never publish
+signing/
+*.jks
+*.keystore
+signing.properties

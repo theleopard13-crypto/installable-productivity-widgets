@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules><cloud-backup><exclude domain="sharedpref" path="sense.xml"/><exclude domain="sharedpref" path="owner.xml"/><exclude domain="file" path="owner.png"/></cloud-backup><device-transfer><exclude domain="sharedpref" path="sense.xml"/></device-transfer></data-extraction-rules>

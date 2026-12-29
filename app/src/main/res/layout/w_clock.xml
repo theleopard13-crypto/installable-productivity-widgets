@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToOutline="true">
+<ImageView android:id="@+id/ground" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/card"/>
+<ImageView android:id="@+id/shade" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/shade"/>
+<ImageView android:id="@+id/img" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter"/>
+<FrameLayout android:id="@+id/hold" android:layout_width="match_parent" android:layout_height="match_parent"><AnalogClock android:id="@+id/hands" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_gravity="center" android:dial="@drawable/dial" android:hand_hour="@drawable/hand_h" android:hand_minute="@drawable/hand_m"/></FrameLayout>
+</FrameLayout>

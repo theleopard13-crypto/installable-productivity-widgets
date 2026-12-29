@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content><exclude domain="sharedpref" path="sense.xml"/><exclude domain="sharedpref" path="owner.xml"/><exclude domain="file" path="owner.png"/></full-backup-content>
